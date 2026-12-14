@@ -333,6 +333,14 @@ Keep the file somewhere safe and private, such as a password manager, and delete
 
 Afterwards, put `Resources/Info.plist` back with `git checkout Resources/Info.plist`.
 
+## Support
+
+- **Questions and ideas:** ask in [Discussions](https://github.com/Kombuchelada/kombuchelada.github.io/discussions), one forum for all my projects.
+- **Bugs:** [open an issue](https://github.com/Kombuchelada/fanwise/issues/new/choose).
+- **No GitHub account:** [other ways to reach me](https://kombuchelada.github.io/#help).
+
+If Fanwise is useful to you, you can [support my work on Ko-fi](https://ko-fi.com/captain_dan).
+
 ## License
 
 Released into the public domain under [the Unlicense](LICENSE). Use it for anything, with or without credit.
