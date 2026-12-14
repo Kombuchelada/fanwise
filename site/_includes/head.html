@@ -24,6 +24,8 @@
 <link rel="canonical" href="{{ canonical }}">
 <link rel="icon" type="image/png" href="{{ '/assets/app/icon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/app/icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/kit/fonts/archivo-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/kit/kombuchelada.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
 <meta property="og:site_name" content="{{ site.name | escape }}">

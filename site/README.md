@@ -15,7 +15,15 @@ Pages action, so there's nothing to install to work on it.
 - **`engineering/index.html`**: links the write-ups from the repository's `docs/`.
 - **`_data/curves.yml`**: the five curves as the landing page lists them.
 - **`_data/docs.yml`**: one-line summaries of the pages copied in from `docs/`.
-- **`assets/site.css`**: all the styling, light and dark.
+- **`kit/`**: the shared Kombuchelada design kit (stylesheet and font), the same on every
+  Kombuchelada site. It's a copy: don't edit it here. Change it in
+  [kombuchelada.github.io](https://github.com/Kombuchelada/kombuchelada.github.io/tree/main/kit)
+  and copy it in again with that repository's `scripts/sync-kit.sh site/kit`.
+- **`_layouts/`**: `default.html` holds the kit's family strip, project bar and footer for every
+  page; `page.html` (help, engineering, 404) and `doc.html` (pages copied from `docs/`) set
+  long-form pages in the kit's `.k-prose` column.
+- **`assets/site.css`**: the little the kit doesn't cover (callouts, breadcrumbs, page lists),
+  in the kit's color variables so light and dark both work, and the accent color.
 - **`assets/social.png`**: the 1200×630 link preview image, also used as the repository's
   social preview. Regenerate it after changing the name or tagline:
   `swift scripts/make-social-image.swift`.

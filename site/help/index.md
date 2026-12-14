@@ -10,7 +10,7 @@ Intel MacBooks and iMacs have a reputation for running hot, slowing down under l
 These pages explain each one. Most of the advice needs no app at all.
 
 {% assign help = site.pages | where_exp: "p", "p.url contains '/help/'" | where_exp: "p", "p.url != '/help/'" | sort: "order" %}
-<ul class="cards">
+<ul class="k-cells cards">
 {%- for p in help %}
   <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><p>{{ p.summary }}</p></li>
 {%- endfor %}

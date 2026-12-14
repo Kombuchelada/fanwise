@@ -6,7 +6,7 @@ description: >-
 ---
 {%- assign built = site.pages | where: "url", "/docs/how-this-was-built/" | first -%}
 {%- assign stories = site.pages | where_exp: "p", "p.url contains '/docs/stories/'" | sort: "title" -%}
-<p class="lede">{{ site.name }} was built by directing AI agents, with every fix checked on a real Intel Mac.</p>
+<p class="k-lede">{{ site.name }} was built by directing AI agents, with every fix checked on a real Intel Mac.</p>
 
 <p>The author decides what the app should do, finds where it falls short, demands evidence from the hardware and decides what ships. Claude Code, an AI coding agent, writes the code, the tests and the scripts. Each change starts as a GitHub issue with acceptance criteria and lands as a reviewed pull request.</p>
 
@@ -19,7 +19,7 @@ description: >-
 <h2>Engineering stories</h2>
 <p>The bugs and features behind each release: the symptom, the evidence, the cause and the fix.</p>
 {% if stories.size > 0 -%}
-<ul class="cards">
+<ul class="k-cells cards">
 {%- for s in stories %}
   {%- assign key = s.source_path | split: "/" | last | remove: ".md" %}
   <li><a href="{{ s.url | relative_url }}">{{ s.title }}</a>{% if site.data.docs[key] %}<p>{{ site.data.docs[key] }}</p>{% endif %}</li>

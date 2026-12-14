@@ -7,121 +7,133 @@ description: >-
 {%- capture pkg_url %}{% include pkg-url.html %}{% endcapture -%}
 {%- assign pkg_url = pkg_url | strip -%}
 {%- assign demo = site.static_files | where: "name", "demo.gif" | first -%}
-<div class="wrap">
-  <section class="hero" aria-labelledby="top-heading">
-    <div>
-      <h1 id="top-heading"><img src="{{ '/assets/app/icon.png' | relative_url }}" width="64" height="64" alt="">{{ site.name }}</h1>
-      <p class="tagline">{{ site.tagline }}.</p>
-      <p>A free menu bar app for Intel Macs. Pick how the fans respond to heat, from near-silent to full speed, and see the temperatures and fan speeds at a glance.</p>
-      <div class="buttons">
-        <a class="button primary" href="{{ pkg_url }}">Download the installer<small>.pkg, latest release</small></a>
-        <a class="button secondary" href="#homebrew">Install with Homebrew<small>one command</small></a>
-      </div>
-      <p class="muted">For Intel Macs with macOS 14 Sonoma or later. Not for Apple silicon (M1 and later).</p>
+<section class="k-hero" aria-labelledby="top-heading">
+  <div>
+    <h1 id="top-heading"><span class="k-sr">{{ site.name }}: </span>{{ site.tagline }}</h1>
+    <p class="k-lede">A free menu bar app for Intel Macs. Pick how the fans respond to heat, from near-silent to full speed, and see the temperatures and fan speeds at a glance.</p>
+    <div class="k-actions">
+      <a class="k-btn k-primary" href="{{ pkg_url }}">Download the installer<small>.pkg, latest release</small></a>
+      <a class="k-btn" href="#homebrew">Install with Homebrew<small>one command</small></a>
     </div>
+    <div class="k-cmd"><code>{{ site.brew_install }}</code></div>
+    <p class="k-fine">For Intel Macs with macOS 14 Sonoma or later. Not for Apple silicon (M1 and later).</p>
+  </div>
+  <aside class="k-plate" aria-label="{{ site.name }} at a glance">
+    <i class="k-rivet tl"></i><i class="k-rivet tr"></i><i class="k-rivet bl"></i><i class="k-rivet br"></i>
+    <div class="k-plate-head"><img src="{{ '/assets/app/icon.png' | relative_url }}" width="52" height="52" alt=""><div><div class="k-n">{{ site.name }}</div><div class="k-by">Made by Kombuchelada</div></div></div>
+    <dl class="k-specs">
+      <div><dt>Runs on</dt><dd>macOS 14 Sonoma or later</dd></div>
+      <div><dt>Chips</dt><dd>Intel only, not Apple silicon</dd></div>
+      <div><dt>Curves</dt><dd>Five, from Quiet to Full Speed</dd></div>
+      <div><dt>Install</dt><dd>Installer, zip or Homebrew</dd></div>
+      <div><dt>Signed</dt><dd>Developer ID, notarized</dd></div>
+      <div><dt>License</dt><dd>Free, public domain (Unlicense)</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<figure class="k-visual">
+  <div class="k-visual-row">
     <figure>
-      {%- if demo %}
-      <img src="{{ '/assets/app/demo.gif' | relative_url }}" width="292" alt="Choosing Full Speed from the {{ site.name }} menu. The fan icon in the menu bar fills in, the check mark moves from Automatic to Full Speed, and both fans climb from about 1,800 rpm to over 6,900 rpm.">
-      <figcaption>Switching to Full Speed from the menu bar.</figcaption>
-      {%- else %}
       <img src="{{ '/assets/app/menu.png' | relative_url }}" width="292" height="466" alt="The {{ site.name }} menu, showing temperatures, fan speeds and the five fan curves">
       <figcaption>The menu: temperatures, fan speeds and the five curves.</figcaption>
-      {%- endif %}
     </figure>
-  </section>
+    {%- if demo %}
+    <figure>
+      <img src="{{ '/assets/app/demo.gif' | relative_url }}" width="292" alt="Choosing Full Speed from the {{ site.name }} menu. The fan icon in the menu bar fills in, the check mark moves from Automatic to Full Speed, and both fans climb from about 1,800 rpm to over 6,900 rpm.">
+      <figcaption>Switching to Full Speed from the menu bar.</figcaption>
+    </figure>
+    {%- endif %}
+  </div>
+</figure>
 
-  <section class="section" aria-labelledby="curves-heading">
-    <h2 id="curves-heading">Five fan curves</h2>
-    <p>A fan curve decides how fast the fans spin at each temperature. macOS has one. {{ site.name }} gives you a choice of four more, and you can switch between them at any time from the menu bar.</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th scope="col">Curve</th><th scope="col">What it does</th></tr></thead>
-        <tbody>
-        {%- for curve in site.data.curves %}
-          <tr><th scope="row">{{ curve.name }}</th><td>{{ curve.behavior }}</td></tr>
-        {%- endfor %}
-        </tbody>
-      </table>
-    </div>
-    <p>Quieter curves let the Mac run warmer. Faster curves keep it cooler, but you'll hear them. On the 16-inch MacBook Pro (2019), Full Speed runs the fans at about 7,600 rpm, well above the 5,300 rpm macOS stops at. Not sure which you need? Read <a href="{{ '/help/what-a-fan-curve-can-fix/' | relative_url }}">what a fan curve can and can't fix</a>.</p>
-    <div class="shots">
-      {%- if demo %}
-      <figure>
-        <img src="{{ '/assets/app/menu.png' | relative_url }}" width="292" height="466" alt="The {{ site.name }} menu, showing temperatures, fan speeds and the five fan curves">
-        <figcaption>The menu.</figcaption>
-      </figure>
-      {%- endif %}
-      <figure>
-        <img src="{{ '/assets/app/settings.png' | relative_url }}" width="380" height="516" loading="lazy" alt="The Fan Curve tab in Settings, charting each curve against the current temperature">
-        <figcaption>Settings charts every curve against the current temperature.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="install" aria-labelledby="install-heading">
-    <h2 id="install-heading">Install</h2>
-    <div class="columns">
-      <div>
-        <h3>Download</h3>
-        <ol>
-          <li>Download <a href="{{ pkg_url }}">the installer</a> from the latest release.</li>
-          <li>Open it and follow the steps. It puts {{ site.name }} in Applications and opens it.</li>
-          <li>Click the fan icon in the menu bar and choose a curve. The first time, macOS asks you to allow the helper that sets fan speeds. You only do this once.</li>
-        </ol>
-        <p>Releases are signed with a Developer ID and notarized by Apple. A plain <code>.zip</code> of the app is on the <a href="{{ site.repository }}/releases/latest">release page</a> too.</p>
+<section class="k-sec" aria-labelledby="curves-heading">
+  <h2 id="curves-heading">Five fan curves</h2>
+  <div class="k-split">
+    <div>
+      <p>A fan curve decides how fast the fans spin at each temperature. macOS has one. {{ site.name }} gives you a choice of four more, and you can switch between them at any time from the menu bar.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Curve</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+          {%- for curve in site.data.curves %}
+            <tr><th scope="row">{{ curve.name }}</th><td>{{ curve.behavior }}</td></tr>
+          {%- endfor %}
+          </tbody>
+        </table>
       </div>
-      <div id="homebrew">
-        <h3>Homebrew</h3>
-        <pre><code>{{ site.brew_install }}</code></pre>
-        <p><code>brew upgrade</code> keeps it up to date.</p>
-        <h3>Build it yourself</h3>
-        <p>You only need the Xcode Command Line Tools. The <a href="{{ site.repository }}#build-from-source">README has the steps</a>.</p>
-      </div>
+      <p>Quieter curves let the Mac run warmer. Faster curves keep it cooler, but you'll hear them. On the 16-inch MacBook Pro (2019), Full Speed runs the fans at about 7,600 rpm, well above the 5,300 rpm macOS stops at. Not sure which you need? Read <a href="{{ '/help/what-a-fan-curve-can-fix/' | relative_url }}">what a fan curve can and can't fix</a>.</p>
     </div>
-  </section>
+    <figure class="k-visual k-tight shot">
+      <img src="{{ '/assets/app/settings.png' | relative_url }}" width="380" height="516" loading="lazy" alt="The Fan Curve tab in Settings, charting each curve against the current temperature">
+      <figcaption>Settings charts every curve against the current temperature.</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="macs-heading">
-    <h2 id="macs-heading">Which Macs</h2>
-    <p>An Intel Mac with fans, running macOS 14 Sonoma or later. Apple silicon Macs control their fans differently, and {{ site.name }} doesn't support them.</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th scope="col">macOS</th><th scope="col">Intel Macs that can run it</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">26</th><td>MacBook Pro 16" (2019), MacBook Pro 13" (2020, four Thunderbolt ports), iMac 27" (2020), Mac Pro (2019)</td></tr>
-          <tr><th scope="row">15 Sequoia</th><td>The above, plus MacBook Pro (2018 and later), MacBook Air (2020), iMac (2019), iMac Pro, Mac mini (2018)</td></tr>
-          <tr><th scope="row">14 Sonoma</th><td>The above, plus MacBook Air (2018–2019)</td></tr>
-        </tbody>
-      </table>
+<section class="k-sec" id="install" aria-labelledby="install-heading">
+  <h2 id="install-heading">Install</h2>
+  <div class="k-split">
+    <div>
+      <h3>Download</h3>
+      <ol>
+        <li>Download <a href="{{ pkg_url }}">the installer</a> from the latest release.</li>
+        <li>Open it and follow the steps. It puts {{ site.name }} in Applications and opens it.</li>
+        <li>Click the fan icon in the menu bar and choose a curve. The first time, macOS asks you to allow the helper that sets fan speeds. You only do this once.</li>
+      </ol>
+      <p>Releases are signed with a Developer ID and notarized by Apple. A plain <code>.zip</code> of the app is on the <a href="{{ site.repository }}/releases/latest">release page</a> too.</p>
     </div>
-    <p>It has been tested on a 16-inch MacBook Pro (2019). Other MacBook Pro and MacBook Air models use the same fan controls and should work the same way. iMac, Mac mini and especially Mac Pro are untested. Don't run it alongside another app that sets fan speeds: the two will fight over the fans.</p>
-  </section>
+    <div id="homebrew">
+      <h3>Homebrew</h3>
+      <pre><code>{{ site.brew_install }}</code></pre>
+      <p><code>brew upgrade</code> keeps it up to date.</p>
+      <h3>Build it yourself</h3>
+      <p>You only need the Xcode Command Line Tools. The <a href="{{ site.repository }}#build-from-source">README has the steps</a>.</p>
+    </div>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="safety-heading">
-    <h2 id="safety-heading">Safety</h2>
-    <ul>
-      <li>Above 90 °C every curve ramps toward full speed, reaching it at 97 °C, whatever the curve says.</li>
-      <li>The fans go back to macOS's automatic control when no copy of the app wants a curve (after it quits or crashes, for example), when the helper stops, and at every startup.</li>
-      <li>If no temperature can be read for 10 seconds, the fans run at full speed rather than guess.</li>
-      <li>Speeds are always kept between each fan's own minimum and top speed.</li>
-      <li>If something else changes a fan's speed while a curve is active, the helper sets it back after a few seconds. Above 90 °C it doesn't wait.</li>
-    </ul>
-    <p>Running fans faster than macOS does is louder and may wear them sooner.</p>
-  </section>
+<section class="k-sec" aria-labelledby="macs-heading">
+  <h2 id="macs-heading">Which Macs</h2>
+  <p>An Intel Mac with fans, running macOS 14 Sonoma or later. Apple silicon Macs control their fans differently, and {{ site.name }} doesn't support them.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">macOS</th><th scope="col">Intel Macs that can run it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">26</th><td>MacBook Pro 16" (2019), MacBook Pro 13" (2020, four Thunderbolt ports), iMac 27" (2020), Mac Pro (2019)</td></tr>
+        <tr><th scope="row">15 Sequoia</th><td>The above, plus MacBook Pro (2018 and later), MacBook Air (2020), iMac (2019), iMac Pro, Mac mini (2018)</td></tr>
+        <tr><th scope="row">14 Sonoma</th><td>The above, plus MacBook Air (2018–2019)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>It has been tested on a 16-inch MacBook Pro (2019). Other MacBook Pro and MacBook Air models use the same fan controls and should work the same way. iMac, Mac mini and especially Mac Pro are untested. Don't run it alongside another app that sets fan speeds: the two will fight over the fans.</p>
+</section>
 
-  <section class="section" aria-labelledby="help-heading">
-    <h2 id="help-heading">Hot, slow or loud?</h2>
-    <p>Plain answers to the usual Intel Mac complaints, including what you can check and fix without installing anything.</p>
-    <ul class="cards">
-      {%- assign help = site.pages | where_exp: "p", "p.url contains '/help/'" | where_exp: "p", "p.url != '/help/'" | sort: "order" %}
-      {%- for p in help %}
-      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><p>{{ p.summary }}</p></li>
-      {%- endfor %}
-    </ul>
-  </section>
+<section class="k-sec" aria-labelledby="safety-heading">
+  <h2 id="safety-heading">Safety</h2>
+  <ul>
+    <li>Above 90 °C every curve ramps toward full speed, reaching it at 97 °C, whatever the curve says.</li>
+    <li>The fans go back to macOS's automatic control when no copy of the app wants a curve (after it quits or crashes, for example), when the helper stops, and at every startup.</li>
+    <li>If no temperature can be read for 10 seconds, the fans run at full speed rather than guess.</li>
+    <li>Speeds are always kept between each fan's own minimum and top speed.</li>
+    <li>If something else changes a fan's speed while a curve is active, the helper sets it back after a few seconds. Above 90 °C it doesn't wait.</li>
+  </ul>
+  <p>Running fans faster than macOS does is louder and may wear them sooner.</p>
+</section>
 
-  <section class="section" aria-labelledby="built-heading">
-    <h2 id="built-heading">Open source, and how it was built</h2>
-    <p>{{ site.name }} (formerly Fan Control) is free and in the public domain. The <a href="{{ site.repository }}">source code is on GitHub</a>: a menu bar app, a small helper that runs as root and sets the fan speeds, and a command line tool for diagnosis.</p>
-    <p>It was built by directing AI agents, with every fix checked on a real Mac. <a href="{{ '/engineering/' | relative_url }}">How it was built</a> covers the process and the bugs behind each release.</p>
-  </section>
-</div>
+<section class="k-sec" aria-labelledby="help-heading">
+  <h2 id="help-heading">Hot, slow or loud?</h2>
+  <p>Plain answers to the usual Intel Mac complaints, including what you can check and fix without installing anything.</p>
+  <ul class="k-cells cards">
+    {%- assign help = site.pages | where_exp: "p", "p.url contains '/help/'" | where_exp: "p", "p.url != '/help/'" | sort: "order" %}
+    {%- for p in help %}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><p>{{ p.summary }}</p></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="built-heading">
+  <h2 id="built-heading">Open source, and how it was built</h2>
+  <p>{{ site.name }} (formerly Fan Control) is free and in the public domain. The <a href="{{ site.repository }}">source code is on GitHub</a>: a menu bar app, a small helper that runs as root and sets the fan speeds, and a command line tool for diagnosis.</p>
+  <p>It was built by directing AI agents, with every fix checked on a real Mac. <a href="{{ '/engineering/' | relative_url }}">How it was built</a> covers the process and the bugs behind each release.</p>
+</section>
