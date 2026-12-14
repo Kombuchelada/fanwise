@@ -1,162 +1,63 @@
-/* One stylesheet for the whole site. Light and dark follow the system setting.
-   Nothing relies on hue: links are underlined, the current page is bold with a
-   thick underline, buttons differ by fill and outline, notes by a heavy left rule. */
+/* Fanwise's additions to the shared Kombuchelada kit (site/kit/kombuchelada.css, never edited here).
+   Only what the kit doesn't cover, in kit tokens so dark mode keeps working. Nothing relies on
+   hue: the current page is bold with a thick underline, callouts carry a heavy ink rule. */
 
-:root {
-  --bg: #ffffff;
-  --bg-soft: #f3f4f6;
-  --text: #16191d;
-  --muted: #4a525c;      /* 8.0:1 on --bg */
-  --rule: #c9ced5;
-  --link: #0b4fb3;       /* 7.4:1 on --bg */
-  --button-bg: #16191d;
-  --button-text: #ffffff;
-  --code-bg: #eef0f3;
-  --focus: #16191d;
-  --max: 46rem;
-  --wide: 68rem;
-}
+:root { --accent: #1f6fe0; }  /* the icon's blue; it only paints the rating plate's top band */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121417;
-    --bg-soft: #1c1f24;
-    --text: #eceef1;
-    --muted: #b3bac4;     /* 9.0:1 on --bg */
-    --rule: #3c424b;
-    --link: #9cc3ff;      /* 9.5:1 on --bg */
-    --button-bg: #eceef1;
-    --button-text: #121417;
-    --code-bg: #1f2329;
-    --focus: #eceef1;
-  }
-}
+/* Wide tables scroll sideways on phones instead of overflowing. */
+.table-scroll { overflow-x: auto; margin: 0 0 1.5rem; }
+.table-scroll table { margin: 0; }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* Text inside a split keeps the section's reading color. */
+.k-split p, .k-split li { color: var(--text-2); }
+.k-split > div > h3 { margin: 0 0 .5rem; }
+.k-split > div > h3 ~ h3 { margin-top: 1.75rem; }
+.k-split li { margin-bottom: .35rem; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* A screenshot in a section, framed like the product visual but without its bottom margin. */
+.k-visual.shot { margin: 0; text-align: center; }
+.k-visual.shot img { width: auto; max-width: 100%; max-height: 34rem; margin: 0 auto; display: block; }
+.k-visual-row > figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  overflow-wrap: break-word;
-}
+/* Lists of pages (help, engineering stories) as cells: two across, one on phones. */
+.cards { --cols: 2; --cols-m: 1; margin-bottom: 1.5rem; }
+.cards > li > a { display: block; font-weight: 750; font-stretch: 105%; margin-bottom: .3rem; color: var(--ink); }
+.k-prose .cards > li { color: var(--ink); }
+.k-prose .cards p { color: var(--graphite); font-size: .94rem; }
 
-img { max-width: 100%; height: auto; }
-
-a { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, .button:focus-visible, summary:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-h1, h2, h3 { line-height: 1.25; margin: 2rem 0 0.75rem; }
-h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-top: 0.5rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.15rem; }
-
-code, pre { font: 0.92em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-code { background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  overflow-x: auto;
-}
-pre code { background: none; padding: 0; }
-
-table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
-th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
-th { font-weight: 700; border-bottom-width: 2px; }
-.table-scroll { overflow-x: auto; }
-
-blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 4px solid var(--rule); color: var(--muted); }
-
-.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; }
-.prose { max-width: var(--max); padding-top: 1.5rem; padding-bottom: 3rem; }
-.muted { color: var(--muted); }
-.lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
-
-.skip { position: absolute; left: -999px; top: 0; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 1rem; z-index: 1; }
-
-/* Header */
-.site-header { border-bottom: 1px solid var(--rule); }
-.header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
-.brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
-.brand:hover span { text-decoration: underline; }
-.site-header ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
-.site-header nav a { color: var(--text); }
-.site-header nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 3px; }
-
-/* Footer */
-.site-footer { border-top: 1px solid var(--rule); padding: 1.5rem 0 2.5rem; font-size: 0.95rem; }
-.site-footer p { margin: 0.4rem 0; }
-
-/* Buttons: primary is filled, secondary is outlined. Both are plain text links underneath. */
-.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.5rem; }
-.button {
-  display: inline-block;
-  padding: 0.7rem 1.15rem;
-  border: 2px solid var(--button-bg);
-  border-radius: 8px;
-  font-weight: 700;
-  text-decoration: none;
-  line-height: 1.3;
-}
-.button.primary { background: var(--button-bg); color: var(--button-text); }
-.button.secondary { background: transparent; color: var(--text); }
-.button:hover { text-decoration: underline; }
-.button small { display: block; font-weight: 400; font-size: 0.85rem; }
-
-/* Landing page */
-.hero { display: grid; gap: 2rem; align-items: center; padding: 2.5rem 0 1rem; }
-.hero .tagline { font-size: clamp(1.25rem, 3.4vw, 1.6rem); font-weight: 600; margin: 0.25rem 0 0.75rem; }
-.hero h1 { display: flex; align-items: center; gap: 0.75rem; }
-.hero figure { margin: 0; text-align: center; }
-.hero figure img { border-radius: 10px; }
-figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
-@media (min-width: 52rem) {
-  .hero { grid-template-columns: 1.1fr 1fr; }
-}
-
-.section { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
-.section > h2:first-child { margin-top: 0.75rem; }
-.columns { display: grid; gap: 1.5rem; }
-/* Grid items default to their content's width; let wide code blocks scroll instead. */
-.hero > *, .columns > *, .cards > * { min-width: 0; }
-@media (min-width: 52rem) {
-  .columns { grid-template-columns: 1fr 1fr; }
-}
-
-.shots { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; justify-content: center; margin: 1rem 0; }
-.shots figure { margin: 0; flex: 1 1 16rem; max-width: 30rem; text-align: center; }
-
-.cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
-@media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
-.cards li { border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; background: var(--bg-soft); }
-.cards a { font-weight: 700; }
-.cards p { margin: 0.35rem 0 0; color: var(--muted); }
-
-/* Callouts: a heavy left rule and a bold label, never colour alone. */
+/* Callouts on help and engineering pages: a heavy ink rule and a plate, never color alone. */
 .note, .fits {
-  border-left: 6px solid var(--text);
-  background: var(--bg-soft);
-  padding: 0.75rem 1rem;
-  margin: 1.5rem 0;
-  border-radius: 0 8px 8px 0;
+  border: 1px solid var(--rule);
+  border-left: 6px solid var(--ink);
+  background: var(--plate);
+  border-radius: 0 6px 6px 0;
+  padding: .9rem 1.25rem;
+  margin: 2rem 0;
 }
-.fits h2 { margin-top: 0.25rem; font-size: 1.25rem; }
+.fits h2 { margin-top: .25rem; font-size: 1.25rem; }
+.fits > :last-child, .note:last-child { margin-bottom: 0; }
 
-.crumb { margin: 0 0 0.25rem; font-size: 0.95rem; }
-.crumb a::before { content: "← "; }
-.more { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.more h2 { font-size: 1.15rem; margin-top: 0.5rem; }
-.source-link { margin-top: 2.5rem; font-size: 0.95rem; }
+/* Breadcrumb back to the section a page belongs to. */
+.crumb { margin: 0 0 .75rem; font-size: .95rem; color: var(--graphite); }
+.crumb a::before { content: "\2190\00a0"; }
 
-/* Headings inside copied docs get anchor ids from kramdown; keep long words from overflowing. */
-.prose h1, .prose h2, .prose h3 { overflow-wrap: anywhere; }
+/* "More on hot, slow and loud Macs" at the end of each help page. */
+.more { margin-top: 3rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+.k-prose .more h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+
+.source-link { margin-top: 2.5rem; font-size: .93rem; }
+.k-prose .source-link { color: var(--graphite); }
+
+/* Copied docs: kramdown's heading ids are long; keep long words from overflowing on phones. */
+.k-prose h1, .k-prose h2, .k-prose h3 { overflow-wrap: anywhere; }
+
+/* An odd last cell spans the row, so no empty cell is left showing. */
+.cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Four project links don't fit a phone's width: wrap them rather than hide "Source" off-screen. */
+@media (max-width: 760px) {
+  .k-pbar nav { flex-wrap: wrap; row-gap: .35rem; }
+}
+
+/* Room between a section's heading and a split's column headings. */
+.k-sec > h2 + .k-split { margin-top: 1.25rem; }

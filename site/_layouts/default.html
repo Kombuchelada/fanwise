@@ -4,44 +4,31 @@
 {% include head.html %}
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>
-      <img src="{{ '/assets/app/icon.png' | relative_url }}" width="32" height="32" alt="">
-      <span>{{ site.name }}</span>
-    </a>
-    <nav aria-label="Site">
-      <ul>
-        <li><a href="{{ '/#install' | relative_url }}">Download</a></li>
-        <li><a href="{{ '/help/' | relative_url }}"{% if page.url contains "/help/" %} aria-current="page"{% endif %}>Hot, slow or loud?</a></li>
-        <li><a href="{{ '/engineering/' | relative_url }}"{% if page.url contains "/engineering/" or page.url contains "/docs/" %} aria-current="page"{% endif %}>How it was built</a></li>
-        <li><a href="{{ site.repository }}">Source</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-<main id="main">
+<a class="k-skip" href="#main">Skip to content</a>
+{%- comment -%} The Kombuchelada family strip and footer are the shared kit's (site/kit/), identical on every Kombuchelada site. {%- endcomment %}
+<header class="k-family"><div class="k-wrap"><a class="k-mark" href="https://kombuchelada.github.io/">Kombuchelada</a>
+  <nav aria-label="Kombuchelada"><a class="k-hide-m" href="https://kombuchelada.github.io/#projects">All projects</a><a href="https://kombuchelada.github.io/#help">Get help</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a></nav></div></header>
+<header class="k-pbar"><div class="k-wrap"><a class="k-pname" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}><img src="{{ '/assets/app/icon.png' | relative_url }}" width="30" height="30" alt="">{{ site.name }}</a>
+  <nav aria-label="{{ site.name }}">
+    <a href="{{ '/#install' | relative_url }}">Download</a>
+    <a href="{{ '/help/' | relative_url }}"{% if page.url contains "/help/" %} aria-current="page"{% endif %}>Hot, slow or loud?</a>
+    <a href="{{ '/engineering/' | relative_url }}"{% if page.url contains "/engineering/" or page.url contains "/docs/" %} aria-current="page"{% endif %}>How it was built</a>
+    <a href="{{ site.repository }}">Source</a>
+  </nav></div></header>
+<main id="main" class="k-wrap">
 {{ content }}
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    {%- assign changelog = site.pages | where: "url", "/changelog/" | first %}
-    <p><strong>{{ site.name }}</strong>: {{ site.tagline }}. Free, and in the public domain under <a href="{{ site.repository }}/blob/main/LICENSE">the Unlicense</a>.</p>
-    <p>
-      <a href="{{ site.repository }}">Source code</a> ·
-      <a href="{{ site.repository }}/releases">Releases</a> ·
-      {% if changelog %}<a href="{{ '/changelog/' | relative_url }}">Changelog</a> · {% endif %}
-      <a href="{{ site.repository }}/issues">Report a problem</a>
-    </p>
-    <p>
-      <a href="https://ko-fi.com/captain_dan">Support this project on Ko-fi</a> ·
-      <a href="https://kombuchelada.github.io">Help and my other projects</a>
-    </p>
+{%- assign changelog = site.pages | where: "url", "/changelog/" | first %}
+<footer class="k-foot"><div class="k-wrap">
+  <div><strong>Kombuchelada</strong><br>{{ site.name }} is one of a dozen small, free tools.</div>
+  <div class="k-links"><a href="https://github.com/Kombuchelada/kombuchelada.github.io/discussions">Ask a question</a><a href="{{ site.repository }}/issues/new/choose">Report a bug</a><a href="https://ko-fi.com/captain_dan">Support on Ko-fi</a><a href="https://kombuchelada.github.io/">All projects</a></div>
+  <div class="k-notes">
+    <p><b>{{ site.name }}</b>: {{ site.tagline }}. Free, and in the public domain under <a href="{{ site.repository }}/blob/main/LICENSE">the Unlicense</a>.
+      <a href="{{ site.repository }}">Source code</a> · <a href="{{ site.repository }}/releases">Releases</a>{% if changelog %} · <a href="{{ '/changelog/' | relative_url }}">Changelog</a>{% endif %} · <a href="{{ site.repository }}/issues">Report a problem</a></p>
+    <p>Not affiliated with Apple. Mac and macOS are trademarks of Apple Inc.</p>
     <p>Visits are counted anonymously with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, without cookies.</p>
-    <p class="muted">Not affiliated with Apple. Mac and macOS are trademarks of Apple Inc.</p>
   </div>
-</footer>
+</div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "db69011cd27e475a91346038a0aadecf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
