@@ -60,10 +60,11 @@ PRs list what wasn't checked, so I know what I'm merging:
 - A real second macOS user; the console-user priority is covered by unit tests only ([#2](https://github.com/Kombuchelada/fanwise/pull/2)).
 - The 90 °C path that skips the Siri pause ([#5](https://github.com/Kombuchelada/fanwise/pull/5)).
 - Temperatures and noise under load on the retuned curves ([#6](https://github.com/Kombuchelada/fanwise/pull/6)).
-- Why the fans once stayed fast after a full wake ([#7](https://github.com/Kombuchelada/fanwise/pull/7)). `fanctl watch` is logging to catch it.
+- Why the fans once stayed fast after a full wake ([#7](https://github.com/Kombuchelada/fanwise/pull/7)). It was [probably the clock](stories/when-the-clock-goes-backwards.md), found two weeks later ([#35](https://github.com/Kombuchelada/fanwise/pull/35)).
 
 ## Engineering stories
 
+- [When a Mac's clock goes backwards, the fans go to full speed](stories/when-the-clock-goes-backwards.md) (#35)
 - [Fans surging on every dark wake](stories/dark-wake-fan-surge.md) (#7)
 - [Measuring the fans' true top speed](stories/top-speed.md) (#6)
 - [Siri quieting the fans, and the helper never restoring them](stories/siri-quiets-the-fans.md) (#5)
