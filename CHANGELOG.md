@@ -4,6 +4,8 @@ All notable changes to Fanwise are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
 ### Fixed
 
 - Fans stuck at full speed while the Mac sleeps or sits cool. Waking from sleep, a Mac's clock can run minutes or hours ahead until macOS sets it back. With a curve active, Fanwise took the backward step as negative time and sped the fans up instead of slowing them, then kept them at full speed through later wakes until it had been awake long enough to work it off, or until you chose a curve again.
@@ -94,7 +96,8 @@ All notable changes to Fanwise are listed here. The format follows [Keep a Chang
 - Live readings: CPU and graphics temperatures and each fan's speed, in the menu and in Settings, with a chart of every curve against the current temperature.
 - Safety: above 90 °C every curve ramps toward full speed; if no temperature can be read, the fans run at full speed; the fans return to automatic control when the app quits or crashes, and at every boot.
 
-[Unreleased]: https://github.com/Kombuchelada/fanwise/compare/v1.3...HEAD
+[Unreleased]: https://github.com/Kombuchelada/fanwise/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/Kombuchelada/fanwise/compare/v1.3...v1.3.1
 [1.3]: https://github.com/Kombuchelada/fanwise/compare/v1.2...v1.3
 [1.2]: https://github.com/Kombuchelada/fanwise/compare/v1.1.1...v1.2
 [1.1.1]: https://github.com/Kombuchelada/fanwise/compare/v1.1...v1.1.1

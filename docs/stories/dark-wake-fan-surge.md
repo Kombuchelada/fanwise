@@ -63,4 +63,4 @@ The power log had the reason. On four dark wakes the previous day the clock ran 
 
 Restarting the app, which gives the helper a fresh controller, dropped the fans from 7,600 to 2,269 rpm at the same 42 °C. The earlier night's cure, switching the curve, does the same, so this is probably what happened then too; its power log is gone.
 
-The interval is now never negative. `clockSetBackLeavesTheFansOnTheCurve` sets the clock back between ticks and checks that the fans keep following the curve.
+The interval is now never negative ([#35](https://github.com/Kombuchelada/fanwise/pull/35), released in 1.3.1). `clockSetBackLeavesTheFansOnTheCurve` sets the clock back between ticks and checks that the fans keep following the curve.
