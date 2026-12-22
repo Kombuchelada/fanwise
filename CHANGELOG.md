@@ -4,6 +4,10 @@ All notable changes to Fanwise are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+
+- Fans stuck at full speed while the Mac sleeps or sits cool. Waking from sleep, a Mac's clock can run minutes or hours ahead until macOS sets it back. With a curve active, Fanwise took the backward step as negative time and sped the fans up instead of slowing them, then kept them at full speed through later wakes until it had been awake long enough to work it off, or until you chose a curve again.
+
 ## [1.3] - 2026-12-07
 
 ### Added

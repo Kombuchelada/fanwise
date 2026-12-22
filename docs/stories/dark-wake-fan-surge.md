@@ -46,6 +46,21 @@ The trade-off: for up to 10 seconds with no reading, the fans keep their last sp
 
 Before this change, nothing tested missing readings; the fail-safe lived untested in `FanService`. Both tests call `CurveController.update`, the same call the helper makes, with no test-only hooks. All 19 tests in `scripts/test.sh` pass.
 
-## Still unexplained
+## The clock running backwards
 
-After the full wake that night, the fans stayed fast at a low temperature until the curve was switched to Automatic and back. A kernel trace of the helper's SMC calls showed every tick in that minute saw the fans forced and on target. So the SMC was likely overriding the target without the readings showing it. That hasn't been captured yet. `fanctl watch` is logging to catch it.
+That fix left one thing unexplained. After the full wake that night, the fans stayed fast at a low temperature until the curve was switched to Automatic and back, though every tick saw them forced and on target.
+
+On 22 December it happened again: full speed for a few seconds at every hourly dark wake, lid closed, then without stopping once the Mac was awake. The fans were forced to 7,600 and 7,040 rpm at 40 °C on the Performance curve, with no fail-safe in the helper's log. So the helper itself was asking for full speed.
+
+The power log had the reason. On four dark wakes the previous day the clock ran ahead, and macOS set it back seconds later:
+
+```text
+21:44:52 DarkWake  DarkWake from Deep Idle … -1286 secs
+21:23:26 Sleep     Entering Sleep state …
+```
+
+`ControlLoop` measured the time between ticks with that clock. It capped long gaps at 5 seconds but let negative ones through. Slowing down subtracts `rampDown × interval` from the speed, so an interval of about −1,290 seconds added about 38 to a speed that should never pass 1. The speed then fell by 0.03 for each second awake, and the fans stayed at full speed until it was back under 1. Dark wakes last about 10 seconds, so that took all night and more.
+
+Restarting the app, which gives the helper a fresh controller, dropped the fans from 7,600 to 2,269 rpm at the same 42 °C. The earlier night's cure, switching the curve, does the same, so this is probably what happened then too; its power log is gone.
+
+The interval is now never negative. `clockSetBackLeavesTheFansOnTheCurve` sets the clock back between ticks and checks that the fans keep following the curve.
