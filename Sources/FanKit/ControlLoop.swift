@@ -59,8 +59,9 @@ public struct ControlLoop: Sendable {
     public mutating func tick(_ snapshot: ThermalSnapshot, targets: [Int: Double], at now: Date) -> Decision {
         guard var controller else { return Decision() }
         var decision = Decision()
-        // After sleep the gap can be long; cap it so ramps don't jump.
-        let interval = lastTick.map { min(now.timeIntervalSince($0), 5) } ?? Self.tickInterval
+        // After sleep the gap can be long; cap it so ramps don't jump. It can also be negative:
+        // the clock sometimes runs far ahead on a wake until macOS sets it back.
+        let interval = lastTick.map { now.timeIntervalSince($0).clamped(to: 0...5) } ?? Self.tickInterval
         lastTick = now
 
         let temperature = snapshot.controlTemperature

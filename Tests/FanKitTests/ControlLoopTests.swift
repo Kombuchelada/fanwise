@@ -86,4 +86,13 @@ import Testing
         helper.loop.follow(Self.curve(fullSpeedAt: 60))
         #expect(helper.tick(60) == [5000])
     }
+
+    /// Waking from sleep, the clock can run far ahead until macOS sets it back.
+    @Test func clockSetBackLeavesTheFansOnTheCurve() {
+        var helper = Helper()
+        #expect(helper.tick(60) == [4500])
+        helper.clock -= 1290
+        #expect(helper.tick(60).isEmpty)
+        #expect(helper.tick(55) == [3250])
+    }
 }
