@@ -210,6 +210,7 @@ I built Fanwise by directing AI agents, not by writing the code by hand. Claude 
 
 More in [How this was built](docs/how-this-was-built.md), and the engineering stories behind the fixes:
 
+- [When a Mac's clock goes backwards, the fans go to full speed](docs/stories/when-the-clock-goes-backwards.md)
 - [Fans surging on every dark wake](docs/stories/dark-wake-fan-surge.md)
 - [Measuring the fans' true top speed](docs/stories/top-speed.md)
 - [Siri quieting the fans, and the helper never restoring them](docs/stories/siri-quiets-the-fans.md)

@@ -48,6 +48,8 @@ Before this change, nothing tested missing readings; the fail-safe lived unteste
 
 ## The clock running backwards
 
+This part has [its own story](when-the-clock-goes-backwards.md), written for a wider audience.
+
 That fix left one thing unexplained. After the full wake that night, the fans stayed fast at a low temperature until the curve was switched to Automatic and back, though every tick saw them forced and on target.
 
 On 22 December it happened again: full speed for a few seconds at every hourly dark wake, lid closed, then without stopping once the Mac was awake. The fans were forced to 7,600 and 7,040 rpm at 40 °C on the Performance curve, with no fail-safe in the helper's log. So the helper itself was asking for full speed.

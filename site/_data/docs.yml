@@ -3,6 +3,8 @@
 # entry here still gets a page and a generic description.
 how-this-was-built:
   Built by directing AI agents. What the author decides, how fixes are proven on real hardware, and the process the agents work under.
+when-the-clock-goes-backwards:
+  A sleeping MacBook woke with its clock 21 minutes fast. macOS put it right, and the fans went to full speed until morning. Why a fan app watches the clock.
 dark-wake-fan-surge:
   The fans roared for a few seconds on every dark wake overnight. A timestamped log that keeps running across sleep found why.
 top-speed:
